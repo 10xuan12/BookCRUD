@@ -1,0 +1,9 @@
+﻿@model IEnumerable<BookCRUD.Models.Book>
+
+<h1>Books List</h1>
+<ul>
+    @foreach (var book in Model)
+    {
+        <li>@book.Title - @book.Author</li>
+    }
+</ul>

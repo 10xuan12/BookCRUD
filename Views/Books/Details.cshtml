@@ -1,0 +1,17 @@
+﻿@model BookCRUD.Models.Book
+
+@{
+    ViewData["Title"] = "書籍詳細";
+}
+
+<h2 class="mb-3">📖 書籍詳細資料</h2>
+
+<div class="border rounded p-3 shadow-sm mb-3">
+    <p><strong>書名：</strong> @Model.Title</p>
+    <p><strong>作者：</strong> @Model.Author</p>
+    <p><strong>價格：</strong> @Model.Price.ToString("C")</p>
+    <p><strong>出版日期：</strong> @Model.PublishedDate.ToShortDateString()</p>
+</div>
+
+<a href="/Books/Edit/@Model.Id" class="btn btn-warning">編輯</a>
+<a href="/Books" class="btn btn-secondary">返回列表</a>

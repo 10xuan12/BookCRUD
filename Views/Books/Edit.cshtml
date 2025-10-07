@@ -1,0 +1,31 @@
+﻿@model BookCRUD.Models.Book
+
+@{
+    ViewData["Title"] = "編輯書籍";
+}
+
+<h2 class="mb-3">✏️ 編輯書籍</h2>
+
+<form asp-action="Edit" method="post" class="p-3 border rounded shadow-sm">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">書名</label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Author" class="form-label">作者</label>
+        <input asp-for="Author" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label">價格</label>
+        <input asp-for="Price" class="form-control" type="number" step="0.01" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="PublishedDate" class="form-label">出版日期</label>
+        <input asp-for="PublishedDate" class="form-control" type="date" />
+    </div>
+
+    <button type="submit" class="btn btn-success">更新</button>
+    <a href="/Books" class="btn btn-secondary">返回列表</a>
+</form>

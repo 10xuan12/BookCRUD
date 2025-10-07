@@ -1,0 +1,24 @@
+﻿@model BookCRUD.Models.Book
+
+@{
+    ViewData["Title"] = "刪除書籍";
+}
+
+<h2 class="mb-3 text-danger">🗑 刪除書籍</h2>
+
+<div class="alert alert-warning">
+    <p>確定要刪除以下書籍嗎？刪除後將無法復原。</p>
+</div>
+
+<div class="border rounded p-3 mb-3">
+    <p><strong>書名：</strong> @Model.Title</p>
+    <p><strong>作者：</strong> @Model.Author</p>
+    <p><strong>價格：</strong> @Model.Price.ToString("C")</p>
+    <p><strong>出版日期：</strong> @Model.PublishedDate.ToShortDateString()</p>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">確認刪除</button>
+    <a href="/Books" class="btn btn-secondary">取消</a>
+</form>
